@@ -1,0 +1,37 @@
+{
+  "name": "yolo-api-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "기존 GOOGLE_AI_STUDIO_YOLO와 분리된 API 전용 프로그램 (원본 폴더 미수정)",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "migrate:pg:schema": "tsx scripts/sqlite-to-pg-migrate.ts --apply-schema=1 --schema-only=1",
+    "migrate:pg:data": "tsx scripts/sqlite-to-pg-migrate.ts",
+    "migrate:pg:refresh": "tsx scripts/sqlite-to-pg-migrate.ts --apply-schema=1 --truncate=1",
+    "seed:pg:projects": "tsx scripts/pg-seed-dataset-projects.ts",
+    "backfill:pg:task-project-id": "tsx scripts/pg-backfill-tasks-project-id.ts",
+    "normalize-dataset-json": "tsx scripts/normalize-dataset-json.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.2",
+    "@fastify/static": "^8.3.0",
+    "better-sqlite3": "^11.7.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "pg": "^8.13.1",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/pg": "^8.11.10",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.3"
+  }
+}

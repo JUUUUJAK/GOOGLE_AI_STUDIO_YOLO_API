@@ -1,0 +1,10 @@
+node_modules/
+db_bak/
+dist/
+# 레거시에서 복사한 대용량 데이터는 커밋하지 않음 (빈 폴더 표시용 .gitkeep 만 예외)
+data/datasets/**
+!data/datasets/.gitkeep
+data/*.db
+data/users.json
+.env
+.env.local
